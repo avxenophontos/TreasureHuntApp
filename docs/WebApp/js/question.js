@@ -99,6 +99,17 @@ function getScore() {
         });
 
 }
+function locationFunction(){
+    navigator.geolocation.getCurrentPosition(function(position) {
+
+        let lat = position.coords.latitude;
+        let long = position.coords.longitude;
+
+        console.log("Latitude: " + lat);
+        console.log("Longitude: " + long);
+
+    });
+}
 function mcqQuestion(){
     console.log("MCQ Question");
 
@@ -238,6 +249,9 @@ function getQuestion() {
                 document.getElementById("skipArea").innerHTML = "";
                 if (json.canBeSkipped === true){
                     skipSetup();
+                }
+                if (json.requiresLocation === true){
+                    locationFunction()
                 }
             }
         )
