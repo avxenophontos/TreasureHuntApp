@@ -90,6 +90,7 @@ function huntArray(translatedJson) {
         jCell.className= "button";
 
         jCell.addEventListener("click",function() {
+            jCell.remove();
             let uRow = document.createElement("tr");
             let uCell = document.createElement("td");
             uCell.colSpan= 2;
