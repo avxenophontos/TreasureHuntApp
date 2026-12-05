@@ -1,6 +1,7 @@
 /*
 Question
  */
+let requiresLocation = false;
 
 function getCookie(cookieName) {
     let cookies = document.cookie.split(";");
@@ -16,7 +17,7 @@ function getCookie(cookieName) {
 
 const sessionUUID = getCookie("session");
 
-function submitAnswer(answer) {
+function sendAnswer(answer) {
     fetch("https://codecyprus.org/th/api/answer?session=" + sessionUUID + "&answer=" + answer)
         .then(res => res.json())
         .then(json => {
@@ -25,9 +26,10 @@ function submitAnswer(answer) {
                 document.getElementById("ResponseArea").innerHTML = "";
                 document.getElementById("answerArea").innerHTML = "";
                 document.getElementById("skipArea").innerHTML = "";
+
                 if (json.completed === false) {
                     getQuestion();
-                }else{
+                } else {
                     getScore();
                     leaderboard();
                 }
@@ -52,6 +54,13 @@ function skipQuestion() {
                 leaderboard();
             }
         })
+}
+function submitAnswer(answer) {
+    if (requiresLocation === true) {
+        locationFunction(answer);
+    } else {
+        sendAnswer(answer);
+    }
 }
 function leaderboard() {
     fetch("https://codecyprus.org/th/api/leaderboard?session="+ sessionUUID +"&sorted&limit=5")
@@ -99,7 +108,7 @@ function getScore() {
         });
 
 }
-function locationFunction(){
+function locationFunction(answer){
     navigator.geolocation.getCurrentPosition(function(position) {
 
         let lat = position.coords.latitude;
@@ -108,6 +117,15 @@ function locationFunction(){
         console.log("Latitude: " + lat);
         console.log("Longitude: " + long);
 
+        fetch("https://codecyprus.org/th/api/location?session=" + sessionUUID + "&latitude=" + lat + "&longitude=" + long)
+            .then(res => res.json())
+            .then(json => {
+                console.log(json);
+
+                if (json.status === "OK") {
+                    sendAnswer(answer);
+                }
+            });
     });
 }
 function mcqQuestion(){
@@ -225,6 +243,7 @@ function getQuestion() {
         .then(json => {
                 console.log(json);
                 document.getElementById("questionArea").innerHTML = json.questionText;
+                requiresLocation = json.requiresLocation;
                 switch (json.questionType) {
                     case "MCQ":
                         console.log("MCQ");
@@ -249,9 +268,6 @@ function getQuestion() {
                 document.getElementById("skipArea").innerHTML = "";
                 if (json.canBeSkipped === true){
                     skipSetup();
-                }
-                if (json.requiresLocation === true){
-                    locationFunction()
                 }
             }
         )
