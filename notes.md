@@ -13,7 +13,8 @@
 | Dania    | Designer    | Danuxxxx05      |
 | George   | Marketing   | Giorgiscel      |
 
-> Tester remains empty for now until new member is decided by professor
+> Tester remains empty for now until new member is decided by lecturer
+> Addressed what each member should do for their role and how they must contribute their part of the project
 
 ---
 ## Date: 26-10-2026
@@ -27,21 +28,24 @@
 ## Date: 30-10-2026
 
 **Notes from discussion in Instagram**
+
 - Decided project name 
-- Creation of project logo by Team Designer 
+- Project Logo was agreed upon by the team and designed by the team Designer
+- Questions regarding assessment brief where brought up to the lecturer
 
 ## Date: 02-11-2026
 
 **Notes from in-class meeting**
 - All team members begun their respective tasks
 - Creation of social media accounts by Marketing
-- Basic Design Plans created
+- Basic Design Plans for website created and State Transition Diagram created
 
 ## Date: 09-11-2026
 
 **Notes from in-class meeting**
 - v0.1 Active Hunt list page has been pushed onto main
-- Designs for pages have been completed & beginning of CSS creation
+- Basic designs and colour gradients for pages have been completed
+- First major implementation of CSS added to the project giving team members understanding on how the project would look like
 
 ## Date: 24-11/2026
 
@@ -51,4 +55,10 @@
 - Require QR code scanner, leader-board and Location API calling.
 - Require Error handling, crash handling and basic debugging in the code.
 - Any issues found will be reported through the Git Issues system.
-- 
+
+## Date: 30-11-2026
+
+**Notes from in-class meeting and feedback from lecturer**
+- Lecturer brought up a couple of issues including the leaderboard missing, issues with CSS and some bugs
+- Target goal for next week is completion of all requirements for 40% and 50%.
+- Error Handling, Session Handling and some bugs.
