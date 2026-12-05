@@ -108,6 +108,14 @@ function locationFunction(){
         console.log("Latitude: " + lat);
         console.log("Longitude: " + long);
 
+        fetch("https://codecyprus.org/th/api/location?session=" + sessionUUID
+            + "&latitude=" + lat
+            + "&longitude=" + long)
+
+            .then(res => res.json())
+            .then(json => {
+                console.log(json);
+            });
     });
 }
 function mcqQuestion(){
