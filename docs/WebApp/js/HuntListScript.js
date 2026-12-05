@@ -149,6 +149,7 @@ function huntArray(translatedJson) {
                 let userName = userNameInput.value.trim();
                 fetchStart(userName, hunt.uuid)
             })
+
             uCell.appendChild(userNameInput);
             uCell.appendChild(uCellStart);
 
