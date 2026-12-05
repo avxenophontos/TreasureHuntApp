@@ -3,6 +3,10 @@ Question
  */
 let requiresLocation = false;
 
+function showError(message) {
+    alert(message)
+}
+
 function getCookie(cookieName) {
     let cookies = document.cookie.split(";");
     for (let i = 0; i < cookies.length; i++) {
@@ -35,9 +39,13 @@ function sendAnswer(answer) {
                 }
 
             } else {
-                document.getElementById("ResponseArea").textContent = json.message;
+                showError(json.message);
             }
-        });
+        })
+        .catch(error => {
+            console.log(error);
+            showError("Unable to submit your answer. Please check your internet connection.");
+    });
 }
 function skipQuestion() {
     fetch("https://codecyprus.org/th/api/skip?session=" + sessionUUID)
@@ -54,6 +62,9 @@ function skipQuestion() {
                 leaderboard();
             }
         })
+    .catch(error => {
+        showError(error);
+    })
 }
 function submitAnswer(answer) {
     if (requiresLocation === true) {
@@ -78,6 +89,9 @@ function leaderboard() {
                 player.textContent = (i+1) + ". " + json.leaderboard[i].player + " - " + json.leaderboard[i].score + " points";
                 leaderboard.appendChild(player);
             }
+        })
+        .catch(error => {
+            showError(error);
         })
 }
 function skipSetup(){
@@ -105,27 +119,32 @@ function getScore() {
             scoreText.textContent = json.player + " - " + json.score + " points";
 
             scoreArea.appendChild(scoreText);
+        })
+        .catch(error => {
+            showError(error);
         });
 
 }
-function locationFunction(answer){
+function locationFunction(answer) {
     navigator.geolocation.getCurrentPosition(function(position) {
-
         let lat = position.coords.latitude;
         let long = position.coords.longitude;
-
-        console.log("Latitude: " + lat);
-        console.log("Longitude: " + long);
 
         fetch("https://codecyprus.org/th/api/location?session=" + sessionUUID + "&latitude=" + lat + "&longitude=" + long)
             .then(res => res.json())
             .then(json => {
-                console.log(json);
-
                 if (json.status === "OK") {
                     sendAnswer(answer);
+                } else {
+                    showError(json.errorMessages);
                 }
+            })
+            .catch(error => {
+                showError(error);
             });
+
+    }, function(error) {
+        showError(error);
     });
 }
 function mcqQuestion(){
@@ -271,5 +290,8 @@ function getQuestion() {
                 }
             }
         )
+        .catch(error => {
+            showError(error);
+        });
 }
 getQuestion();

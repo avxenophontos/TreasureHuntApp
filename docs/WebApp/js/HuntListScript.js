@@ -1,12 +1,5 @@
-/*
- Error Handling
- Add way for user to input username
-*/
-
 const appName = "CursedGold";
-
 const challengeList = document.getElementById("challengeList");
-
 
 //**********************************************************************************>
 //Cookie Functions
@@ -55,18 +48,23 @@ function declareDRow(huntTable, hunt) {
     huntTable.appendChild(dRow);
 
 }
-function fetchStart(userName, huntUUID){
+function fetchStart(userName, huntUUID) {
+    if (userName === "") {
+        alert("Please enter a username.");
+        return;
+    }
     fetch("https://codecyprus.org/th/api/start?player=" + userName + "&app=" + appName + "&treasure-hunt-id=" + huntUUID)
         .then(response => response.json())
         .then(translatedJson => {
             if (translatedJson.status === "OK") {
                 setCookie("session", translatedJson.session, 365)
-
                 location.href = "questions.html";
+            } else {
+                alert(translatedJson.errorMessages);
             }
         })
         .catch(error => {
-            console.log(error);
+            alert(error);
         });
 }
 
@@ -131,6 +129,6 @@ fetch("https://codecyprus.org/th/api/list?include-active")
     })
 
     .catch(error => {
-        console.log(error);
+        alert(error)
     })
 
