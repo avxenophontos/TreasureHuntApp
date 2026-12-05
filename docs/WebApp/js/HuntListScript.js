@@ -3,6 +3,51 @@ const challengeList = document.getElementById("challengeList");
 
 //**********************************************************************************>
 //Cookie Functions
+function getCookie(cookieName) {
+    let cookies = document.cookie.split(";");
+    for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i].trim();
+        if (cookie.startsWith(cookieName + "=")) {
+            return cookie.substring(cookieName.length + 1);
+        }
+    }
+    return "";
+}
+
+function deleteCookie(name) {
+    document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;";
+}
+
+function checkSession() {
+    let sessionUUID = getCookie("session");
+    if (sessionUUID !== "") {
+        fetch("https://codecyprus.org/th/api/score?session=" + sessionUUID)
+            .then(response => response.json())
+            .then(json => {
+                if (json.status === "OK") {
+                    if (json.completed === false && json.finished === false) {
+                        let resume = confirm("An active session was found for " + json.player + ". Do you want to resume?");
+                        if (resume === true) {
+                            location.href = "questions.html";
+                        } else {
+                            deleteCookie("session");
+                            alert("You can now start a new treasure hunt.");
+                        }
+                    } else {
+                        deleteCookie("session");
+                        alert("Your previous treasure hunt is no longer active. You can start a new one.");
+                    }
+                } else {
+                    deleteCookie("session");
+                    alert("Your previous session could not be found. Please start a new hunt.");
+                }
+            })
+            .catch(error => {
+                alert(error);
+            });
+    }
+}
+
 function setCookie(name, value, expiration) {
 
     let date = new Date();
@@ -104,6 +149,7 @@ function huntArray(translatedJson) {
                 let userName = userNameInput.value.trim();
                 fetchStart(userName, hunt.uuid)
             })
+
             uCell.appendChild(userNameInput);
             uCell.appendChild(uCellStart);
 
@@ -132,3 +178,4 @@ fetch("https://codecyprus.org/th/api/list?include-active")
         alert(error)
     })
 
+checkSession();

@@ -83,7 +83,7 @@ function leaderboard() {
             heading.textContent = "Leaderboard";
             leaderboard.appendChild(heading);
 
-            for (let i = 0; i < json.numOfPlayers; i++) {
+            for (let i = 0; i < json.leaderboard.length; i++) {
                 let player = document.createElement("p");
 
                 player.textContent = (i+1) + ". " + json.leaderboard[i].player + " - " + json.leaderboard[i].score + " points";
