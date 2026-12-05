@@ -21,15 +21,19 @@ function submitAnswer(answer) {
         .then(res => res.json())
         .then(json => {
             if (json.correct === true) {
-
+                document.getElementById("questionArea").innerHTML = "";
+                document.getElementById("ResponseArea").innerHTML = "";
+                document.getElementById("answerArea").innerHTML = "";
+                document.getElementById("skipArea").innerHTML = "";
                 if (json.completed === false) {
-                    document.getElementById("answerArea").innerHTML = "";
                     getQuestion();
+                }else{
+                    getScore();
+                    leaderboard();
                 }
 
             } else {
                 document.getElementById("ResponseArea").textContent = json.message;
-
             }
         });
 }
@@ -37,7 +41,34 @@ function skipQuestion() {
     fetch("https://codecyprus.org/th/api/skip?session=" + sessionUUID)
         .then(res => res.json())
         .then(json => {
-            getQuestion();
+            if (json.completed === false) {
+                document.getElementById("ResponseArea").innerHTML = "";
+                getQuestion();
+            } else {
+                document.getElementById("questionArea").textContent = "Hunt Completed!";
+                document.getElementById("answerArea").innerHTML = "";
+                document.getElementById("skipArea").innerHTML = "";
+                getScore();
+                leaderboard();
+            }
+        })
+}
+function leaderboard() {
+    fetch("https://codecyprus.org/th/api/leaderboard?session="+ sessionUUID +"&sorted&limit=5")
+        .then(res => res.json())
+        .then(json => {
+            let leaderboard = document.getElementById("ResponseArea")
+
+            let heading = document.createElement("h2");
+            heading.textContent = "Leaderboard";
+            leaderboard.appendChild(heading);
+
+            for (let i = 0; i < json.numOfPlayers; i++) {
+                let player = document.createElement("p");
+
+                player.textContent = (i+1) + ". " + json.leaderboard[i].player + " - " + json.leaderboard[i].score + " points";
+                leaderboard.appendChild(player);
+            }
         })
 }
 function skipSetup(){
@@ -58,6 +89,13 @@ function getScore() {
         .then(res => res.json())
         .then(json => {
             console.log(json);
+
+            let scoreArea = document.getElementById("ResponseArea");
+
+            let scoreText = document.createElement("p");
+            scoreText.textContent = json.player + " - " + json.score + " points";
+
+            scoreArea.appendChild(scoreText);
         });
 
 }
@@ -156,7 +194,9 @@ function numericQuestion(){
 
     let number = document.createElement("input");
     number.placeholder = "Enter a number:";
+    number.type = "number";
     answerArea.appendChild(number);
+
 
     let submitButton = document.createElement("button");
     submitButton.textContent = "Submit";
@@ -195,6 +235,7 @@ function getQuestion() {
                         integerQuestion();
                         break;
                 }
+                document.getElementById("skipArea").innerHTML = "";
                 if (json.canBeSkipped === true){
                     skipSetup();
                 }
