@@ -7,6 +7,7 @@ function showError(message) {
     alert(message)
 }
 
+
 function getCookie(cookieName) {
     let cookies = document.cookie.split(";");
     for (let i = 0; i < cookies.length; i++) {
@@ -72,6 +73,8 @@ function submitAnswer(answer) {
     } else {
         sendAnswer(answer);
     }
+    submitAnswer.className="submit_button";
+
 }
 function leaderboard() {
     fetch("https://codecyprus.org/th/api/leaderboard?session="+ sessionUUID +"&sorted&limit=5")
@@ -244,7 +247,6 @@ function numericQuestion(){
     number.placeholder = "Enter a number:";
     number.type = "number";
     answerArea.appendChild(number);
-
 
     let submitButton = document.createElement("button");
     submitButton.textContent = "Submit";
