@@ -32,6 +32,7 @@ function submitAnswer(answer) {
 
             }
         });
+    submitAnswer.className="submit_button";
 }
 function skipQuestion() {
     fetch("https://codecyprus.org/th/api/skip?session=" + sessionUUID)
@@ -59,6 +60,7 @@ function getScore() {
         .then(json => {
             console.log(json);
         });
+    getScore.className="get_score";
 
 }
 function mcqQuestion(){

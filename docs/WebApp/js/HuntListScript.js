@@ -78,6 +78,12 @@ function huntArray(translatedJson) {
         const hunt = HuntArray[i];
         let huntTable = declareHunt(HuntArray[i]);
 
+        let TableID = ""
+        for (let j = 0; j < i + 1; j++) {
+            TableID += "i"
+        }
+        huntTable.classList.add(TableID);
+
         //Description ROw
         declareDRow(huntTable, hunt);
 
