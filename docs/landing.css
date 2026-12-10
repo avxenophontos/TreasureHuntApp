@@ -26,6 +26,9 @@ body {
         text-shadow:#c9a35a 1px 1px 1px;
         font-size:35px;
         white-space: nowrap;
+        position: relative;
+        top:25px;
+        right: 138px;
 
 
 }
@@ -53,8 +56,12 @@ body {
         border-radius: 20px;
         border: 2px solid #e29c25;
         box-shadow: 1px 1px 1px 1px #66513D;
+        position: relative;
+        left: 115px;
+        bottom: 70px;
         cursor: pointer;
         transition: transform 0.3s ease;
+
     }
     div #startButton:hover {
 
