@@ -10,9 +10,17 @@ body {
 
 }
  p {
-
+     background-image: url("Media/titlebackground.png");
+     background-size:contain;
+     background-repeat: no-repeat;
+     background-position: center;
+     width: 100%;
+     height: 80px;
+     align-items: center;
+     justify-content: center;
+     display: flex;
         text-align: center;
-        color: #281405;
+        color:#e29c25;
         font-family:'Pirata One', cursive;
         font-weight: bold;
         text-shadow:#c9a35a 1px 1px 1px;
@@ -125,7 +133,7 @@ body {
         color: #281405;
         text-align: center;
         font-size: 50px;
-        text-decoration: underline;
+        font-weight: bold;
     }
 
   div p {
