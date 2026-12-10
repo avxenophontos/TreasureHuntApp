@@ -1,0 +1,140 @@
+body {
+    text-align:center;
+    background-image: url("../media/backgroundmap.png");
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+h1 {
+    background-image: url("../media/titlebackground.png");
+    background-repeat: no-repeat;
+    background-size: 350px 150px;
+    background-position: center;
+    padding: 20px;
+    font-family: 'Pirata One', cursive;
+    color: #e0a030;
+}
+#questionArea{
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 14px 24px;
+    background-color: #3B1F0B;
+    border-RADIUS: 12px 12px 0 0;
+    color:#F2B632;
+    font-weight: bold;
+    font-family: 'Pirata One', cursive;
+    text-align: center;
+    text-shadow: 1px 1px 1px black;
+
+
+}
+
+#answerArea{
+    max-width: 800px;
+    margin: 20px auto;
+    text-align:center;
+    padding : 20px 20px;
+    background-color: #c9a35a;
+    color:saddlebrown;
+    border: 5px solid saddlebrown;
+    border-radius: 5px;
+  button {
+      cursor: pointer;
+
+      button:active {
+          background-color: saddlebrown;
+      }
+      button:hover {
+          background: #8a6a3a;
+      }
+  }
+
+}
+#skipArea {
+    text-align: center;
+
+    button {
+        padding: 5px;
+        color: #3B1F0B;
+        background:transparent;
+        border: 2px solid #3B1F0B;
+        border-radius: 6px;
+        cursor: pointer;
+
+    }
+
+    button:hover {
+            background: #C9A25D;
+        }
+
+    button:active {
+           color: #F2B632;
+           background:#3B1F0B;
+
+        }
+    }
+
+
+.button {
+        color: saddlebrown;
+        cursor: pointer;
+    }
+input, textarea {
+    background-color: #FFF3D6;
+    border: 2px solid #3B1F0B;
+    color:#3B1F0B;
+    border-radius: 6px;
+}
+button {
+    background: #3B1F0B;
+    color: #F2B632;
+    border: 2px solid #F2B632;
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #F2B632;
+    color: #3B1F0B;
+}
+
+#points {
+
+    border: 1px solid #3B1F0B;
+    color:#F7B859 ;
+    background-color: saddlebrown;
+    border-radius:60px;
+    padding: 5px;
+    max-width: 300px;
+    position: relative;
+    left:605px;
+}
+
+.numOfQuestions {
+    background-color: #3B1F0B;
+}
+.playerScore{
+    background-color: #3B1F0B;
+}
+
+#QuestionCounter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+#QuestionNumber,
+#TotalQuestions {
+    background-color: #3a1d09;
+    color:#f5b82e;
+    font-size: 20px;
+    font-weight: bold;
+    border: 2px solid #8b4a1a;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+

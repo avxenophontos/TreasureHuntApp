@@ -1,0 +1,203 @@
+* { box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
+
+
+body {
+    background-image: url("Media/backgroundmap.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+
+
+}
+p {
+    background-image: url("Media/titlebackground.png");
+    background-size:contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 100%;
+    height: 80px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    text-align: center;
+    color:#e29c25;
+    font-family:'Pirata One', cursive;
+    font-weight: bold;
+    text-shadow:#c9a35a 1px 1px 1px;
+    font-size:35px;
+    white-space: nowrap;
+
+
+}
+#startContainer {
+
+    background-image: url("Media/titlebackground.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 60%;
+    height: 210px;
+    margin: auto;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#startButton {
+    font-family: 'Pirata One', cursive;
+    color: #4a2c0a;
+    text-shadow: 1px 1px 1px #4a2c0a;
+    font-size: 30px;
+    font-weight: bold;
+    background-color: #e29c25;
+    border-radius: 20px;
+    border: 2px solid #e29c25;
+    box-shadow: 1px 1px 1px 1px #66513D;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+div #startButton:hover {
+
+    transform: scale(1.05);
+}
+
+
+#logo{
+    border-radius: 0;
+    width: 120px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+
+
+}
+
+
+.SocialButtons {
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
+    .SocialButtons:hover {
+        transform: scale(1.1);
+    }
+
+}
+
+#xButton {
+    position: relative;
+    left: 360px;
+    bottom:175px;
+    background: transparent;
+    border: none;
+    padding: 0;
+
+}
+
+.SocialButtons:hover {
+    transform: scale(1.1);
+}
+
+#instagramButton {
+    position: relative;
+    left: 355px;
+    bottom:175px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+#tiktokButton {
+    position: relative;
+    left: 355px;
+    bottom:175px;
+    margin-top: 50px;
+    background: transparent;
+    border: none;
+    padding: 0;
+
+}
+
+img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+
+}
+
+div h1 {
+    font-family: 'Pirata One', cursive;
+    color: #281405;
+    text-align: center;
+    font-size: 50px;
+    font-weight: bold;
+}
+
+div p {
+    background-image: url("Media/paper.png");
+    background-size: 100% 105%;
+    background-repeat: no-repeat;
+    color: saddlebrown;
+    font-family: 'Pirata One', cursive;
+    font-weight: bold;
+    font-size: 16px;
+    width: 65%;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-shadow: black 1px 1px 1px;
+    margin: 0 auto;
+
+}
+
+div h2 {
+    font-family: 'Pirata One', cursive;
+    color: #281405;
+    text-align: center;
+    font-size: 40px;
+    margin-top: 30px;
+}
+
+table {
+
+    background-image: url("Media/names_paper.png");
+    background-size: 90% 100%;
+    background-repeat: no-repeat;
+    width: 50%;
+    margin: 20px auto;
+    padding: 18px 18px;
+    font-weight: bold;
+    color: #332421;
+    font-family: "Pirata One", cursive;
+    font-size: 14px;
+}
+
+@media only screen and (max-width: 560px) {
+    img {
+        width: 30px;
+        height: 30px;
+    }
+
+    #startButton {
+        font-size: 18px;
+    }
+
+    body {
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+    }
+
+    div p {
+        width: 95%;
+        height:auto ;
+        min-height:300px ;
+        padding: 60px 50px;
+        box-sizing: border-box;
+        font-size: 12px;
+        line-height:1.5;
+        display: block;
+    }
+}
