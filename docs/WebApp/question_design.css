@@ -112,3 +112,30 @@ button:hover {
     position: relative;
     left:605px;
 }
+
+.numOfQuestions {
+    background-color: #3B1F0B;
+}
+.playerScore{
+    background-color: #3B1F0B;
+}
+
+#QuestionCounter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+#QuestionNumber,
+#TotalQuestions {
+    background-color: #3a1d09;
+    color:#f5b82e;
+    font-size: 20px;
+    font-weight: bold;
+    border: 2px solid #8b4a1a;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+
