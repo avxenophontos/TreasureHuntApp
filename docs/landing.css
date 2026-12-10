@@ -4,25 +4,20 @@ img { max-width: 100%; height: auto; }
 
 body {
     background-image: url("Media/backgroundmap.png");
-    background-attachment: fixed;
+    background-size: cover;
     background-repeat: no-repeat;
 
 
 }
-#startContainer p {
+ p {
 
-        color: #e0a030;
+        text-align: center;
+        color: #281405;
         font-family:'Pirata One', cursive;
         font-weight: bold;
-        height: 80px;
-        text-shadow:black 1px 1px 1px;
-        background: none;
-        margin-top: 90px;
+        text-shadow:#c9a35a 1px 1px 1px;
         font-size:35px;
         white-space: nowrap;
-        position: relative;
-        top:25px;
-        right: 138px;
 
 
 }
@@ -40,7 +35,7 @@ body {
         justify-content: center;
     }
 
-    div #startButton {
+    #startButton {
         font-family: 'Pirata One', cursive;
         color: #4a2c0a;
         text-shadow: 1px 1px 1px #4a2c0a;
@@ -50,12 +45,8 @@ body {
         border-radius: 20px;
         border: 2px solid #e29c25;
         box-shadow: 1px 1px 1px 1px #66513D;
-        position: relative;
-        left: 115px;
-        bottom: 70px;
         cursor: pointer;
         transition: transform 0.3s ease;
-
     }
     div #startButton:hover {
 
@@ -63,18 +54,20 @@ body {
     }
 
 
-#logo {
-    position: absolute;
-    left:350px;
-    width: 198px;
-    height:auto;
-    bottom:530px;
+#logo{
+    border-radius: 0;
+    width: 120px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
 
 
 }
 
 
     .SocialButtons {
+        background: transparent;
+        border: none;
 
         cursor: pointer;
         transition: transform 0.3s ease;
@@ -127,8 +120,7 @@ body {
 
     }
 
-
-    div h1 {
+  div h1 {
         font-family: 'Pirata One', cursive;
         color: #281405;
         text-align: center;
@@ -136,24 +128,24 @@ body {
         text-decoration: underline;
     }
 
-    div p {
-        background-image: url("Media/paper.png");
-        background-size: 100% 105%;
-        background-repeat: no-repeat;
-        width: 80%;
-        min-height: 150px;
-        margin: auto;
-        padding: 25px 45px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        font-weight: bold;
-        color: #332421;
-        font-size: 14px;
-    }
+  div p {
+      background-image: url("Media/paper.png");
+      background-size: 100% 105%;
+      background-repeat: no-repeat;
+      color: saddlebrown;
+      font-family: 'Pirata One', cursive;
+      font-weight: bold;
+      font-size: 16px;
+      width: 65%;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: break-word;
+      text-shadow: black 1px 1px 1px;
+      margin: 0 auto;
 
-    div h2 {
+  }
+
+  div h2 {
         font-family: 'Pirata One', cursive;
         color: #281405;
         text-align: center;
@@ -168,11 +160,36 @@ body {
         background-repeat: no-repeat;
         width: 50%;
         margin: 20px auto;
-        padding: 20px 20px;
+        padding: 18px 18px;
         font-weight: bold;
         color: #332421;
         font-family: "Pirata One", cursive;
         font-size: 14px;
     }
 
+@media only screen and (max-width: 560px) {
+    img {
+        width: 30px;
+        height: 30px;
+    }
 
+    #startButton {
+        font-size: 18px;
+    }
+
+    body {
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+    }
+
+    div p {
+        width: 95%;
+        height:auto ;
+        min-height:300px ;
+        padding: 60px 50px;
+        box-sizing: border-box;
+        font-size: 12px;
+        line-height:1.5;
+        display: block;
+    }
+}
