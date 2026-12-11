@@ -3,7 +3,7 @@
 }
 
 body {
-    background-image: url("../docs/Media/backgroundmap.png");
+    background-image: url("../Media/backgroundmap.png");
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
@@ -18,7 +18,7 @@ header {
 }
 
 .title {
-    background-image: url("../docs/Media/titlebackground.png");
+    background-image: url("../Media/titlebackground.png");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -47,7 +47,7 @@ main {
 }
 
 section {
-    background-image: url("../docs/Media/paper.png");
+    background-image: url("../Media/paper.png");
     background-size: 100% 100%;
     background-repeat: no-repeat;
     width: 100%;
@@ -122,7 +122,7 @@ ol {
 }
 
 footer {
-    background-image: url("../docs/Media/titlebackground.png");
+    background-image: url("../Media/titlebackground.png");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -171,7 +171,7 @@ footer {
     table tr {
         display: block;
         width: 100%;
-        background-image: url("../docs/Media/paper.png");
+        background-image: url("../Media/paper.png");
         background-size: 100% 100%;
         background-repeat: no-repeat;
         margin: 15px auto;
