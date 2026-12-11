@@ -98,8 +98,7 @@ function fetchStart(userName, huntUUID) {
         alert("Please enter a username.");
         return;
     }
-    fetch("https://codecyprus.org/th/api/start?player=" + userName + "&app=" + appName + "&treasure-hunt-id=" + huntUUID)
-        .then(response => response.json())
+    fetch("https://codecyprus.org/th/api/start?player=" + encodeURIComponent(userName) + "&app=" + encodeURIComponent(appName) + "&treasure-hunt-id=" + encodeURIComponent(huntUUID))        .then(response => response.json())
         .then(translatedJson => {
             if (translatedJson.status === "OK") {
                 setCookie("session", translatedJson.session, 365)
@@ -172,16 +171,17 @@ function huntArray(translatedJson) {
     }
 }
 
-//Active Hunts
-fetch("https://codecyprus.org/th/api/list?include-active")
-    .then(response => response.json())
-    .then(translatedJson => {
-        console.log(translatedJson);
-        huntArray(translatedJson);
-    })
+if (document.getElementById("challengeList")) {
 
-    .catch(error => {
-        alert(error)
-    })
+    fetch("https://codecyprus.org/th/api/list?include-active")
+        .then(response => response.json())
+        .then(translatedJson => {
+            console.log(translatedJson);
+            huntArray(translatedJson);
+        })
+        .catch(error => {
+            alert(error)
+        });
 
-checkSession();
+    checkSession();
+}

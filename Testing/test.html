@@ -1,1 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <title>CursedGold - Testing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="test.css">
+</head>
+
+<body>
+
+<header>
+    <p class="title">Cursed Gold</p>
+    <h1>Testing</h1>
+    <img class="logo" src="../docs/Media/logo.png" alt="Cursed Gold Logo">
+    <p>Testing the WebApp before the treasure hunt begins.</p>
+</header>
+
+<main>
+    <section>
+        <h2>Unit Tests</h2>
+        <button id="unitTestButton">Run Tests</button>
+        <div id="unitTestResults"></div>
+        <p>_</p>
+        <p>_</p>
+    </section>
+
+
+    <section>
+        <h2>User Acceptance Test Plan</h2>
+        <p>
+            Here are some detailed scenarios in which we have tested the app, along with the results
+        </p>
+        <div class="tableContainer">
+            <table>
+                <tr>
+                    <th>Test</th>
+                    <th>Scenario steps and expectations</th>
+                    <th>Results</th>
+                </tr>
+                <tr>
+                    <td>01</td>
+                    <td>Enter an invalid or empty username. The application should reject it.</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>02</td>
+                    <td>Start a hunt. The first question should appear.</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>03</td>
+                    <td>Submit an incorrect answer. The question should remain.</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>04</td>
+                    <td>Submit a correct answer. The next question should appear.</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>05</td>
+                    <td>Refresh during a hunt. The player should be able to resume.</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>06</td>
+                    <td>Open the application on mobile. Everything should fit the screen.</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>07</td>
+                    <td>Press the skip button. Points should be deducted and next question appears</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>08</td>
+                    <td>Once all questions are answered, leaderboard should appear</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>09</td>
+                    <td>If a user goes back to the app.html page, it should alert saying that there is an active session</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Should the user choose to play a new game, old session should be deleted</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>If a user tries entering an answer while he is in the wrong location an alert should appear</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>If there is a connection error with the server the user should still have all the data</td>
+                    <td>Pass</td>
+                </tr>
+            </table>
+            <p>_</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Usability Assessment</h2>
+        <p>
+            We use Nielsen's 10 heuristics to evaluate your user experience.
+        </p>
+
+        <ol>
+            <li>Visibility: Display user feedback and errors.</li>
+            <li>Real World: Use simple and easy terminology.</li>
+            <li>User Control: Allows users to restart any session.</li>
+            <li>Consistency: Keep buttons and layouts consistent.</li>
+            <li>Error Prevention: Prevent invalid answers.</li>
+            <li>Recognition: Keep questions and buttons visible.</li>
+            <li>Efficiency: Make navigation simple.</li>
+            <li>Design: Keep the interface simple and readable.</li>
+            <li>Error Recovery: Explain errors clearly.</li>
+            <li>Documentation: Provide instructions for players.</li>
+            <p>_</p>
+        </ol>
+    </section>
+
+</main>
+
+<footer>
+    <h6>Some images and icons were generated using AI tools.</h6>
+</footer>
+
+<script src="../docs/WebApp/js/HuntListScript.js"></script>
+<script src="../docs/WebApp/js/question.js"></script>
+<script src="test.js"></script>
+</body>
+</html>

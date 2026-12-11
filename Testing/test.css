@@ -1,0 +1,212 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url("../docs/Media/backgroundmap.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin: 0;
+    color: #281405;
+    font-family: "Pirata One", cursive;
+    text-align: center;
+}
+
+header {
+    padding: 10px;
+}
+
+.title {
+    background-image: url("../docs/Media/titlebackground.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e29c25;
+    font-size: 45px;
+    font-weight: bold;
+    text-shadow: #c9a35a 1px 1px 1px;
+    margin: 10px auto;
+}
+
+h1 {
+    font-size: 50px;
+    color: #281405;
+    margin: 20px;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section {
+    background-image: url("../docs/Media/paper.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 100%;
+    margin: 50px auto;
+    padding: 35px 10px;
+}
+
+h2 {
+    font-size: 35px;
+    color: #281405;
+}
+
+p {
+    font-size: 18px;
+    color: black;
+    line-height: 1.5;
+}
+h6 {
+    font-size: 12px;
+    color: #e29c25;
+}
+button {
+    font-family: "Pirata One", cursive;
+    color: #4a2c0a;
+    text-shadow: 1px 1px 1px #4a2c0a;
+    font-size: 25px;
+    font-weight: bold;
+    background-color: #e29c25;
+    border-radius: 20px;
+    border: 2px solid #e29c25;
+    box-shadow: 1px 1px 1px 1px #66513D;
+    padding: 8px 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#unitTestResults{
+    margin-top: 5px;
+}
+
+
+.tableContainer {
+    overflow-x: auto;
+}
+
+table {
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 100%;
+    margin: 20px auto;
+    padding: 18px;
+    font-weight: bold;
+    color: #332421;
+    font-family: "Pirata One", cursive;
+    font-size: 17px;
+}
+
+th, td {
+    padding: 5px;
+}
+
+ol {
+    display: inline-block;
+    text-align: left;
+    font-size: 18px;
+    line-height: 2;
+    color: black;
+}
+
+footer {
+    background-image: url("../docs/Media/titlebackground.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 5px;
+    margin-top: 30px;
+
+}
+
+
+@media only screen and (max-width: 560px) {
+
+    section {
+        background-image: none;
+        padding: 20px 15px;
+        margin: 15px auto;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 17px;
+    }
+
+    table {
+        display: block;
+        width: 100%;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+    }
+
+    table tr:first-child {
+        display: none;
+    }
+
+    table tr {
+        display: block;
+        width: 100%;
+        background-image: url("../docs/Media/paper.png");
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        margin: 15px auto;
+        padding: 20px 15px;
+        text-align: left;
+    }
+
+    table td {
+        display: block;
+        width: 100%;
+        padding: 6px;
+    }
+
+    ol {
+        display: inline-block;
+        text-align: left;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    footer {
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 60px;
+        padding: 15px 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    footer p {
+        font-size: 10px;
+        margin: 1px;
+        line-height: 1.2;
+    }
+}

@@ -8,21 +8,21 @@
 
 </head>
 <body>
-<p style="font-size: 55px;"> Cursed Gold</p>
+<p> Cursed Gold</p>
 <img id="logo" src="Media/logo.png" alt="ourLogo"/>
-<div style='background-image: url("Media/titlebackground.png"); background-size: contain; background-repeat: no-repeat; background-position: center; width: 100%; height: 100px; align-items: center; justify-content: center; display: flex;'>
+<div id="startContainer">
     <button id="startButton">
         Start Hunting
     </button>
     <div>
-        <button class="SocialButtons">
-            <img src="Media/Xicon.png" alt="xSocial"/>
+        <button class="SocialButtons" id="xButton">
+            <img src="Media/Xicon.png" alt="X">
         </button>
-        <button class="SocialButtons">
-            <img src="Media/instagram.jpg" alt="xSocial"/>
+        <button class="SocialButtons" id="instagramButton">
+            <img src="Media/instagram.jpg" alt="Instagram">
         </button>
-        <button class="SocialButtons">
-            <img src="Media/TikTokicon.png" alt="xSocial"/>
+        <button class="SocialButtons" id="tiktokButton">
+            <img src="Media/TikTokicon.png" alt="TikTok">
         </button>
     </div>
 </div>
@@ -30,7 +30,7 @@
 
 <div id="mainContent">
     <h1>The Treasure hunt <br>for the Cursed Gold</h1>
-    <p>Welcome pirates and travelers, on a journey to find the Cursed Gold! <br>This is a treasure hunt compromising of unique questions and self solving skills to see if you can get to the end of this Tricky Challenge.<br>Not every question can be skipped and not all questions will be easy. </p>
+    <p id="paragraph">Welcome pirates and travelers, on a journey to find the Cursed Gold! <br>This is a treasure hunt compromising of unique questions and self solving skills to see if you can get to the end of this Tricky Challenge.<br>Not every question can be skipped and not all questions will be easy. </p>
     <h2>Meet the Team</h2>
     <table>
         <tr>
@@ -74,5 +74,14 @@
 <script src="index.js">
 
 </script>
+<footer class="siteFooter">
+
+    <h5>
+        <strong>AI Disclosure:</strong>
+        Some images and icons featured on this website
+        were generated using generative AI tools.
+    </h5>
+
+</footer>
 </body>
 </html>

@@ -1,6 +1,3 @@
-/*
-Question
- */
 let requiresLocation = false;
 let playerScore =0;
 let QuestionNumber = 0;
@@ -9,7 +6,6 @@ let TotalQuestions= 0;
 function showError(message) {
     alert(message)
 }
-
 
 function getCookie(cookieName) {
     let cookies = document.cookie.split(";");
@@ -25,17 +21,26 @@ function getCookie(cookieName) {
 
 const sessionUUID = getCookie("session");
 
+
+if (document.getElementById("questionArea")) {
+    if (sessionUUID === "") {
+        alert("No active session found.");
+        window.location.href = "app.html";
+    } else {
+        getQuestion();
+    }
+}
 function sendAnswer(answer) {
     fetch("https://codecyprus.org/th/api/answer?session=" + sessionUUID + "&answer=" + answer)
         .then(res => res.json())
         .then(json => {
             playerScore += parseInt(json.scoreAdjustment)
-            document.getElementById("playerScore").textContent = playerScore;
             if (json.correct === true) {
                 document.getElementById("questionArea").innerHTML = "";
                 document.getElementById("ResponseArea").innerHTML = "";
                 document.getElementById("answerArea").innerHTML = "";
                 document.getElementById("skipArea").innerHTML = "";
+                document.getElementById("QuestionNumber").innerHTML = "";
 
                 if (json.completed === false) {
                     getQuestion();
@@ -58,14 +63,16 @@ function skipQuestion() {
         .then(res => res.json())
         .then(json => {
             playerScore += parseInt(json.scoreAdjustment)
-            document.getElementById("playerScore").textContent = playerScore;
             if (json.completed === false) {
                 document.getElementById("ResponseArea").innerHTML = "";
                 getQuestion();
             } else {
-                document.getElementById(    "questionArea").textContent = "Hunt Completed!";
+                document.getElementById(    "questionArea").innerHTML = "Hunt Completed!";
                 document.getElementById("answerArea").innerHTML = "";
+                document.getElementById("ResponseArea").innerHTML = "";
                 document.getElementById("skipArea").innerHTML = "";
+                document.getElementById("QuestionNumber").remove()
+
                 getScore();
                 leaderboard();
             }
@@ -80,15 +87,13 @@ function submitAnswer(answer) {
     } else {
         sendAnswer(answer);
     }
-    submitAnswer.className="submit_button";
-
 }
 function leaderboard() {
     fetch("https://codecyprus.org/th/api/leaderboard?session="+ sessionUUID +"&sorted&limit=5")
         .then(res => res.json())
         .then(json => {
             document.getElementById("playerScore").innerHTML = "";
-            let leaderboard = document.getElementById("ResponseArea")
+            let leaderboard = document.getElementById("answerArea")
 
             let heading = document.createElement("h2");
             heading.textContent = "Leaderboard";
@@ -124,10 +129,10 @@ function getScore() {
         .then(json => {
             console.log(json);
 
-            let scoreArea = document.getElementById("ResponseArea");
+            let scoreArea = document.getElementById("answerArea");
 
             let scoreText = document.createElement("p");
-            scoreText.textContent = json.player + " - " + json.score + " points";
+            scoreText.textContent = "The score for player: " + json.player + " is " + json.score + " points";
 
             scoreArea.appendChild(scoreText);
         })
@@ -267,20 +272,19 @@ function numericQuestion(){
 
 function getQuestion() {
     document.getElementById("answerArea").innerHTML = "";
+    document.getElementById("ResponseArea").innerHTML = "";
+    document.getElementById("skipArea").innerHTML = "";
     fetch("https://codecyprus.org/th/api/question?session=" + sessionUUID)
         .then(res => res.json())
         .then(json => {
                 console.log(json);
                 document.getElementById("questionArea").innerHTML = json.questionText;
-                document.getElementById("playerScore").textContent = playerScore;
 
                 requiresLocation = json.requiresLocation;
                 QuestionNumber = json.currentQuestionIndex +1 ;
                 TotalQuestions = json.numOfQuestions;
 
-                document.getElementById("QuestionNumber").textContent="Question "+ QuestionNumber + " / ";
-
-                document.getElementById("TotalQuestions").textContent =TotalQuestions;
+                document.getElementById("QuestionNumber").textContent="Question "+ QuestionNumber + " / " + TotalQuestions;
                 switch (json.questionType) {
                     case "MCQ":
                         console.log("MCQ");
@@ -312,4 +316,3 @@ function getQuestion() {
             showError(error);
         });
 }
-getQuestion();

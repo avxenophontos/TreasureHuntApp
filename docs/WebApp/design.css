@@ -8,9 +8,10 @@ body {
     text-align: center;
 }
 body {
-    background-image: url("../media/backgroundmap.png");
+    background-image: url("../Media/backgroundmap.png");
     background-repeat: no-repeat;
     background-attachment: fixed;
+    background-size: cover;
 
 }
 h1 {
@@ -22,8 +23,6 @@ h1 {
     padding: 8px 20px;
     box-shadow: 3px 3px 3px 3px #3B1D0B;
 }
-
-
 
 /* id line 84 */
 .i{

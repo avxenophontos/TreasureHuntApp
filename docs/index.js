@@ -1,26 +1,21 @@
 let startButton = document.getElementById("startButton");
 let instagramButton = document.getElementById("instagramButton");
-let githubButton = document.getElementById("githubButton");
 let xButton = document.getElementById("xButton");
 let tiktokButton = document.getElementById("tiktokButton");
 
 
 startButton.onclick = function() {
-    window.location = "../TreasureHuntApp/WebApp/app.html";
+    window.location = "WebApp/app.html";
 };
 
 instagramButton.onclick = function() {
-    window.location = "https://instagram.com";
-};
-
-githubButton.onclick = function() {
-    window.location = "https://github.com";
+    window.location = "https://www.instagram.com/cursed.gold.th/";
 };
 
 xButton.onclick = function() {
-    window.location = "https://x.com";
+    window.location = "https://x.com/cursedgoldoth?s=11";
 };
 
 tiktokButton.onclick = function() {
-    window.location = "https://tiktok.com";
+    window.location = "https://www.tiktok.com/@cursed.gold.th?_r=1&_t=ZN-9C8KUdQ4YlC";
 };

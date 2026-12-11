@@ -1,13 +1,15 @@
-* { box-sizing: border-box; }
-img { max-width: 100%; height: auto; }
+* {
+    box-sizing: border-box;
+}
 
+img {
+    max-width: 100%; height: auto;
+}
 
 body {
     background-image: url("Media/backgroundmap.png");
     background-size: cover;
     background-repeat: no-repeat;
-
-
 }
 p {
     background-image: url("Media/titlebackground.png");
@@ -24,30 +26,27 @@ p {
     font-family:'Pirata One', cursive;
     font-weight: bold;
     text-shadow:#c9a35a 1px 1px 1px;
-    font-size:35px;
     white-space: nowrap;
-
-
+    font-size: clamp(24px, 10vw, 48px);
 }
-#startContainer {
 
+#startContainer {
     background-image: url("Media/titlebackground.png");
-    background-size: 100% 100%;
+    background-size: contain;
     background-repeat: no-repeat;
-    width: 60%;
-    height: 210px;
-    margin: auto;
-    padding: 25px;
-    display: flex;
+    background-position: center;
+    width: 100%;
+    height: 100px;
     align-items: center;
     justify-content: center;
+    display: flex;
 }
 
 #startButton {
     font-family: 'Pirata One', cursive;
     color: #4a2c0a;
     text-shadow: 1px 1px 1px #4a2c0a;
-    font-size: 30px;
+    font-size: clamp(15px, 5vw, 30px);
     font-weight: bold;
     background-color: #e29c25;
     border-radius: 20px;
@@ -56,79 +55,38 @@ p {
     cursor: pointer;
     transition: transform 0.3s ease;
 }
-div #startButton:hover {
+#startButton:hover {
 
     transform: scale(1.05);
 }
 
-
 #logo{
     border-radius: 0;
-    width: 120px;
+    width: 180px;
     height: auto;
     display: block;
     margin: 0 auto;
-
-
 }
-
 
 .SocialButtons {
     background: transparent;
     border: none;
-
     cursor: pointer;
     transition: transform 0.3s ease;
-
-    .SocialButtons:hover {
-        transform: scale(1.1);
-    }
-
-}
-
-#xButton {
-    position: relative;
-    left: 360px;
-    bottom:175px;
-    background: transparent;
-    border: none;
-    padding: 0;
-
 }
 
 .SocialButtons:hover {
     transform: scale(1.1);
 }
 
-#instagramButton {
-    position: relative;
-    left: 355px;
-    bottom:175px;
-    background: transparent;
-    border: none;
-    padding: 0;
-}
-
-#tiktokButton {
-    position: relative;
-    left: 355px;
-    bottom:175px;
-    margin-top: 50px;
-    background: transparent;
-    border: none;
-    padding: 0;
-
-}
-
-img {
-    width: 60px;
-    height: 60px;
+.SocialButtons img {
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
     object-fit: cover;
-
 }
 
-div h1 {
+h1 {
     font-family: 'Pirata One', cursive;
     color: #281405;
     text-align: center;
@@ -136,21 +94,36 @@ div h1 {
     font-weight: bold;
 }
 
-div p {
+#paragraph {
     background-image: url("Media/paper.png");
     background-size: 100% 105%;
     background-repeat: no-repeat;
     color: saddlebrown;
     font-family: 'Pirata One', cursive;
     font-weight: bold;
-    font-size: 16px;
-    width: 65%;
+    font-size: 15px;
+    width: 80%;
     max-width: 100%;
     white-space: normal;
     overflow-wrap: break-word;
     text-shadow: black 1px 1px 1px;
     margin: 0 auto;
 
+}
+.siteFooter {
+    width: 100%;
+    margin-top: 40px;
+    padding: 15px;
+
+    text-align: center;
+    font-size: clamp(11px, 1vw, 14px);
+
+    color: #352a2a;
+    border-top: 1px solid #231f00;
+}
+
+.siteFooter h5 {
+    margin: 0;
 }
 
 div h2 {
@@ -162,23 +135,26 @@ div h2 {
 }
 
 table {
-
+    text-align: left;
     background-image: url("Media/names_paper.png");
     background-size: 90% 100%;
     background-repeat: no-repeat;
     width: 50%;
     margin: 20px auto;
-    padding: 18px 18px;
+    padding: 30px 30px;
     font-weight: bold;
     color: #332421;
     font-family: "Pirata One", cursive;
     font-size: 14px;
 }
 
+
 @media only screen and (max-width: 560px) {
-    img {
+    .SocialButtons img {
         width: 30px;
         height: 30px;
+        border-radius: 50%;
+        object-fit: cover;
     }
 
     #startButton {
@@ -191,10 +167,10 @@ table {
     }
 
     div p {
-        width: 95%;
+        width: 75%;
         height:auto ;
         min-height:300px ;
-        padding: 60px 50px;
+        padding: 50px 50px;
         box-sizing: border-box;
         font-size: 12px;
         line-height:1.5;

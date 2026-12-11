@@ -1,13 +1,14 @@
 body {
     text-align:center;
-    background-image: url("../media/backgroundmap.png");
+    background-image: url("../Media/backgroundmap.png");
     background-repeat: no-repeat;
     background-attachment: fixed;
+    background-size: cover;
 }
 
 
 h1 {
-    background-image: url("../media/titlebackground.png");
+    background-image: url("../Media/titlebackground.png");
     background-repeat: no-repeat;
     background-size: 350px 150px;
     background-position: center;
@@ -119,15 +120,13 @@ button:hover {
     background-color: #3B1F0B;
 }
 
-#QuestionCounter {
+
+#QuestionNumber {
     display: flex;
+    margin:auto;
     justify-content: center;
     align-items: center;
-    gap: 5px;
-}
-
-#QuestionNumber,
-#TotalQuestions {
+    width: fit-content;
     background-color: #3a1d09;
     color:#f5b82e;
     font-size: 20px;
